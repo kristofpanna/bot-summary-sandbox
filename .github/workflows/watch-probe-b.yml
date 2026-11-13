@@ -1,0 +1,13 @@
+name: Watch probe B
+
+on:
+  push:
+    branches: ['watch-probe/**']
+
+jobs:
+  other:
+    name: Other
+    runs-on: ubuntu-latest
+    steps:
+      - name: Succeed after 10s, a second workflow on the same sha
+        run: sleep 10

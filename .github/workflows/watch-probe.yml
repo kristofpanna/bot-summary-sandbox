@@ -1,0 +1,46 @@
+name: Watch probe
+
+on:
+  push:
+    branches: ['watch-probe/**']
+
+jobs:
+  quick-pass:
+    name: Quick pass
+    runs-on: ubuntu-latest
+    steps:
+      - name: Succeed immediately
+        run: echo ok
+
+  marker:
+    name: Marker
+    runs-on: ubuntu-latest
+    steps:
+      - name: Print a known marker three times among noise
+        run: |
+          for i in 1 2 3; do echo "noise $i"; echo "connect ECONNREFUSED 127.0.0.1:8126"; done
+
+  pipe-name:
+    name: 'Lint | shell'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Fail after 20s, so a job name containing a pipe reaches the failure line
+        run: |
+          sleep 20
+          exit 1
+
+  late-fail:
+    name: Late fail
+    runs-on: ubuntu-latest
+    steps:
+      - name: Fail after 90s, a failure nobody names with --job
+        run: |
+          sleep 90
+          exit 1
+
+  slow:
+    name: Slow
+    runs-on: ubuntu-latest
+    steps:
+      - name: Keep the run in progress for 4 minutes, so a short --max-polls gives up
+        run: sleep 240
